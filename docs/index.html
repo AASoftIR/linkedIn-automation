@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedIn Automation API - Documentation</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <style>
+    :root {
+      --primary: #0077b5;
+      --primary-dark: #005885;
+      --secondary: #00a0dc;
+      --dark: #1a1a2e;
+      --darker: #16162a;
+      --light: #f4f4f4;
+      --gray: #666;
+      --success: #28a745;
+      --warning: #ffc107;
+      --danger: #dc3545;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: var(--light);
+    }
+
+    /* Navigation */
+    nav {
+      background: var(--dark);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      padding: 1rem 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+    }
+
+    nav .logo span {
+      color: var(--primary);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav ul a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
+      color: white;
+      padding: 8rem 2rem 4rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #aaa;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero .buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid #555;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Features */
+    .features {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .features h2 {
+      text-align: center;
+      margin-bottom: 3rem;
+      font-size: 2.5rem;
+      color: var(--dark);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+
+    .feature-card p {
+      color: var(--gray);
+    }
+
+    /* Quick Start */
+    .quickstart {
+      background: var(--dark);
+      color: white;
+      padding: 4rem 2rem;
+    }
+
+    .quickstart .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .quickstart h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2.5rem;
+    }
+
+    .quickstart pre {
+      background: var(--darker);
+      padding: 1.5rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+
+    .quickstart code {
+      color: #e0e0e0;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .step-number {
+      background: var(--primary);
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .step-content h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .step-content p {
+      color: #aaa;
+      margin-bottom: 0.5rem;
+    }
+
+    /* API Reference */
+    .api-reference {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .api-reference h2 {
+      text-align: center;
+      margin-bottom: 3rem;
+      font-size: 2.5rem;
+      color: var(--dark);
+    }
+
+    .api-section {
+      margin-bottom: 3rem;
+    }
+
+    .api-section h3 {
+      color: var(--dark);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .endpoint {
+      background: white;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .endpoint-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      cursor: pointer;
+      background: #fafafa;
+      border-bottom: 1px solid #eee;
+    }
+
+    .endpoint-header:hover {
+      background: #f5f5f5;
+    }
+
+    .method {
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: white;
+    }
+
+    .method.get { background: var(--success); }
+    .method.post { background: var(--primary); }
+    .method.put { background: var(--warning); color: #333; }
+    .method.delete { background: var(--danger); }
+
+    .endpoint-path {
+      font-family: 'Courier New', monospace;
+      color: var(--dark);
+    }
+
+    .endpoint-desc {
+      color: var(--gray);
+      margin-left: auto;
+    }
+
+    .endpoint-body {
+      padding: 1rem;
+      display: none;
+    }
+
+    .endpoint.open .endpoint-body {
+      display: block;
+    }
+
+    /* CLI Section */
+    .cli-section {
+      background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+      color: white;
+      padding: 4rem 2rem;
+    }
+
+    .cli-section .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .cli-section h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2.5rem;
+    }
+
+    .terminal {
+      background: #0d0d0d;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    .terminal-header {
+      background: #2d2d2d;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .terminal-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .terminal-dot.red { background: #ff5f56; }
+    .terminal-dot.yellow { background: #ffbd2e; }
+    .terminal-dot.green { background: #27c93f; }
+
+    .terminal-body {
+      padding: 1.5rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .terminal-body .prompt {
+      color: var(--success);
+    }
+
+    .terminal-body .command {
+      color: white;
+    }
+
+    .terminal-body .output {
+      color: #888;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--darker);
+      color: #888;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .features h2,
+      .quickstart h2,
+      .api-reference h2,
+      .cli-section h2 {
+        font-size: 1.8rem;
+      }
+
+      .endpoint-desc {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="#" class="logo">LinkedIn<span>API</span></a>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#quickstart">Quick Start</a></li>
+        <li><a href="#api">API Reference</a></li>
+        <li><a href="#cli">CLI</a></li>
+        <li><a href="https://github.com/yourusername/linkedin-automation" target="_blank">GitHub</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>LinkedIn <span>Automation</span> API</h1>
+    <p>A powerful, feature-rich automation tool for LinkedIn. Built with Fastify, designed for developers.</p>
+    <div class="buttons">
+      <a href="#quickstart" class="btn btn-primary">Get Started</a>
+      <a href="#api" class="btn btn-secondary">API Reference</a>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <h2>Features</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="icon">🔐</div>
+        <h3>Cookie Authentication</h3>
+        <p>Secure authentication using LinkedIn cookies. No official API approval required.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🤝</div>
+        <h3>Connection Management</h3>
+        <p>Send, accept, and manage connection requests with customizable messages.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">💬</div>
+        <h3>Messaging System</h3>
+        <p>Send messages, use templates, and manage conversations efficiently.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📝</div>
+        <h3>Post Management</h3>
+        <p>Create, edit, and delete posts. Engage with feed content automatically.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">💼</div>
+        <h3>Job Search & Tracking</h3>
+        <p>Search jobs, save applications, and track your job hunting progress.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📊</div>
+        <h3>Analytics Dashboard</h3>
+        <p>Track profile views, search appearances, and post engagement metrics.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">⏰</div>
+        <h3>Cron Automation</h3>
+        <p>Schedule tasks like auto-connect, birthday wishes, and job alerts.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🪝</div>
+        <h3>Webhooks</h3>
+        <p>Get real-time notifications for events via webhook integrations.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🖥️</div>
+        <h3>CLI Tool</h3>
+        <p>Powerful command-line interface for setup, management, and automation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="quickstart" id="quickstart">
+    <div class="container">
+      <h2>Quick Start</h2>
+      
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Clone the Repository</h3>
+          <p>Get the latest version from GitHub</p>
+          <pre><code>git clone https://github.com/yourusername/linkedin-automation.git
+cd linkedin-automation</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Run Setup Wizard</h3>
+          <p>Interactive setup will guide you through configuration</p>
+          <pre><code>npm install
+npm run cli setup</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Start the Server</h3>
+          <p>Launch the API server and access the documentation</p>
+          <pre><code>npm start
+# Access API docs at http://localhost:3000/docs</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h3>Authenticate</h3>
+          <p>Login with your LinkedIn cookies</p>
+          <pre><code>curl -X POST http://localhost:3000/api/auth/login/cookies \
+  -H "Content-Type: application/json" \
+  -d '{"liAt": "YOUR_LI_AT_COOKIE"}'</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="api-reference" id="api">
+    <h2>API Reference</h2>
+
+    <div class="api-section">
+      <h3>🔐 Authentication</h3>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="endpoint-path">/api/auth/login/cookies</span>
+          <span class="endpoint-desc">Login with LinkedIn cookies</span>
+        </div>
+      </div>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method get">GET</span>
+          <span class="endpoint-path">/api/auth/status</span>
+          <span class="endpoint-desc">Check authentication status</span>
+        </div>
+      </div>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="endpoint-path">/api/auth/logout</span>
+          <span class="endpoint-desc">Logout and clear session</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="api-section">
+      <h3>👤 Profile</h3>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method get">GET</span>
+          <span class="endpoint-path">/api/profile</span>
+          <span class="endpoint-desc">Get your profile</span>
+        </div>
+      </div>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method get">GET</span>
+          <span class="endpoint-path">/api/profile/:id</span>
+          <span class="endpoint-desc">Get any profile by ID</span>
+        </div>
+      </div>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method put">PUT</span>
+          <span class="endpoint-path">/api/profile</span>
+          <span class="endpoint-desc">Update your profile</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="api-section">
+      <h3>🤝 Connections</h3>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method get">GET</span>
+          <span class="endpoint-path">/api/connections</span>
+          <span class="endpoint-desc">List all connections</span>
+        </div>
+      </div>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="endpoint-path">/api/connections/request</span>
+          <span class="endpoint-desc">Send connection request</span>
+        </div>
+      </div>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="endpoint-path">/api/connections/:id/accept</span>
+          <span class="endpoint-desc">Accept connection request</span>
+        </div>
+      </div>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method delete">DELETE</span>
+          <span class="endpoint-path">/api/connections/:id</span>
+          <span class="endpoint-desc">Remove connection</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="api-section">
+      <h3>💬 Messaging</h3>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method get">GET</span>
+          <span class="endpoint-path">/api/messaging/conversations</span>
+          <span class="endpoint-desc">List conversations</span>
+        </div>
+      </div>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="endpoint-path">/api/messaging/send</span>
+          <span class="endpoint-desc">Send message</span>
+        </div>
+      </div>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method get">GET</span>
+          <span class="endpoint-path">/api/messaging/templates</span>
+          <span class="endpoint-desc">Get message templates</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="api-section">
+      <h3>📝 Posts</h3>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method get">GET</span>
+          <span class="endpoint-path">/api/posts/feed</span>
+          <span class="endpoint-desc">Get feed posts</span>
+        </div>
+      </div>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="endpoint-path">/api/posts</span>
+          <span class="endpoint-desc">Create new post</span>
+        </div>
+      </div>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="endpoint-path">/api/posts/:id/like</span>
+          <span class="endpoint-desc">Like a post</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="api-section">
+      <h3>💼 Jobs</h3>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method get">GET</span>
+          <span class="endpoint-path">/api/jobs/search</span>
+          <span class="endpoint-desc">Search jobs</span>
+        </div>
+      </div>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="endpoint-path">/api/jobs/:id/apply</span>
+          <span class="endpoint-desc">Easy Apply</span>
+        </div>
+      </div>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method get">GET</span>
+          <span class="endpoint-path">/api/jobs/applications</span>
+          <span class="endpoint-desc">Get applications</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="api-section">
+      <h3>⏰ Automation</h3>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method get">GET</span>
+          <span class="endpoint-path">/api/automation/cron</span>
+          <span class="endpoint-desc">List cron jobs</span>
+        </div>
+      </div>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="endpoint-path">/api/automation/cron/:job/enable</span>
+          <span class="endpoint-desc">Enable cron job</span>
+        </div>
+      </div>
+      <div class="endpoint">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="endpoint-path">/api/automation/cron/:job/run</span>
+          <span class="endpoint-desc">Run job manually</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cli-section" id="cli">
+    <div class="container">
+      <h2>Command Line Interface</h2>
+      <div class="terminal">
+        <div class="terminal-header">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="prompt">$</span> <span class="command">linkedin-cli setup</span></div>
+          <div class="output">✨ Welcome to LinkedIn Automation API Setup!</div>
+          <br>
+          <div><span class="prompt">$</span> <span class="command">linkedin-cli start</span></div>
+          <div class="output">🚀 Server running at http://localhost:3000</div>
+          <br>
+          <div><span class="prompt">$</span> <span class="command">linkedin-cli status</span></div>
+          <div class="output">📊 Server: ● Running | LinkedIn: ● Authenticated</div>
+          <br>
+          <div><span class="prompt">$</span> <span class="command">linkedin-cli cron list</span></div>
+          <div class="output">📅 autoConnect    0 9 * * 1-5    enabled</div>
+          <div class="output">📅 birthdayWishes 0 8 * * *      enabled</div>
+          <br>
+          <div><span class="prompt">$</span> <span class="command">linkedin-cli export connections --format csv</span></div>
+          <div class="output">✅ Exported to connections_export.csv</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://github.com/yourusername/linkedin-automation">GitHub</a>
+      <a href="https://github.com/yourusername/linkedin-automation/issues">Issues</a>
+      <a href="https://github.com/yourusername/linkedin-automation/blob/main/LICENSE">License</a>
+    </div>
+    <p>Made with ❤️ for LinkedIn power users</p>
+    <p style="margin-top: 1rem; font-size: 0.9rem;">
+      ⚠️ Use responsibly. This tool is for personal and educational purposes only.
+    </p>
+  </footer>
+
+  <script>
+    // Simple toggle for endpoints
+    document.querySelectorAll('.endpoint-header').forEach(header => {
+      header.addEventListener('click', () => {
+        header.parentElement.classList.toggle('open');
+      });
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

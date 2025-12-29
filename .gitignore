@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Database
+data/*.db
+data/*.db-journal
+
+# Logs
+logs/
+*.log
+
+# Browser data
+browser-data/
+playwright-data/
+
+# Exports
+exports/
+
+# Cache
+.cache/
+.temp/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Build
+dist/
+build/
+
+# Test coverage
+coverage/
+
+# Cookies and sessions (sensitive)
+cookies/
+sessions/
+*.cookies.json
+
+# Screenshots from automation
+screenshots/
+
+# Temp files
+*.tmp
+*.temp
